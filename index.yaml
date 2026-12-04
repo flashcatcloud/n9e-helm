@@ -4,6 +4,31 @@ entries:
   - annotations:
       catalog.cattle.io/release-name: flashcatcloud
     apiVersion: v1
+    appVersion: 9.4.0
+    created: "2026-12-04T08:49:03.600179022Z"
+    description: A Helm Chart for nightingale, cloud-native monitoring system
+    digest: a7281922a8c79df42f77589841ad62e8c2453dc3631a112b0fde7fc9a52f18d2
+    home: https://n9e.github.io
+    icon: https://raw.githubusercontent.com/flashcatcloud/n9e-helm/master/n9e-icon.png
+    keywords:
+    - nightingale
+    - monitoring
+    - alerting
+    - metrics
+    - traces
+    - logs
+    maintainers:
+    - email: contact-us@flashcat.cloud
+      name: flashcatcloud
+    name: nightingale
+    sources:
+    - https://github.com/ccfos/nightingale
+    urls:
+    - https://github.com/flashcatcloud/n9e-helm/releases/download/helm-chart-9.4.0/nightingale-9.4.0.tgz
+    version: 9.4.0
+  - annotations:
+      catalog.cattle.io/release-name: flashcatcloud
+    apiVersion: v1
     appVersion: 9.1.1
     created: "2026-10-10T10:23:34.78418973Z"
     description: A Helm Chart for nightingale, cloud-native monitoring system
@@ -101,4 +126,4 @@ entries:
     urls:
     - https://github.com/flashcatcloud/n9e-helm/releases/download/helm-chart-v7.0.1/nightingale-v7.0.1.tgz
     version: v7.0.1
-generated: "2026-10-10T10:23:34.784214777Z"
+generated: "2026-12-04T08:49:03.60019915Z"
