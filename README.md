@@ -4,9 +4,8 @@ English | [中文](README-CN.md)
 
 ## Introduction
 
-This [Helm](https://github.com/flashcatcloud/n9e-helm) chart installs [Nightingale](https://github.com/didi/nightingale) in a Kubernetes cluster. Welcome to contribute to Helm Chart for Nightingale.
-
-This repository, including the issues, focus on deploying Nightingale chart via helm. So for the functionality issues or questions of Nightingale, please open issues on [didi/nightingale](https://github.com/didi/nightingale)
+This Helm chart installs [Nightingale](https://github.com/ccfos/nightingale) on Kubernetes.
+For questions about Nightingale itself, use the [Nightingale issue tracker](https://github.com/ccfos/nightingale/issues).
 
 
 ## Prerequisites
@@ -21,7 +20,10 @@ This repository, including the issues, focus on deploying Nightingale chart via 
 ```bash
 helm repo add flashcatcloud https://flashcatcloud.github.io/n9e-helm
 helm repo update
+helm search repo flashcatcloud/nightingale --versions
 ```
+
+The [Helm index](https://flashcatcloud.github.io/n9e-helm/index.yaml) lists published chart and app versions.
 
 To inspect or modify the chart locally, clone the source repository:
 
@@ -30,7 +32,8 @@ git clone https://github.com/flashcatcloud/n9e-helm.git
 ```
 
 ### Configure the chart
-The following items can be set via `--set` flag during installation or configured by editing the `values.yaml` directly(need to download the chart first).
+
+Run `helm show values flashcatcloud/nightingale --version <chart-version>` to inspect the bundled services and storage defaults for a specific release. Pass overrides with `--set` or a values file with `-f`.
 
 #### Configure the way how to expose nightingale service
 
@@ -75,25 +78,26 @@ Format: `protocol://domain[:port]`. Usually:
 
 ### Install the chart
 
-Install the nightingale helm chart with a release name `nightingale`:
+Install the latest stable chart with the release name `nightingale`.
+
 ```bash
-helm install nightingale flashcatcloud/nightingale --version 9.1.1 -n n9e --create-namespace
+helm install nightingale flashcatcloud/nightingale -n n9e --create-namespace
 ```
 
-To install from a local checkout, use `./n9e-helm` instead of `flashcatcloud/nightingale` and omit `--version`.
+Add `--version <chart-version>` to pin a version from the search results. For a local checkout, use `./n9e-helm` as the chart path.
 
 ## Publishing a chart release
 
 The root `Chart.yaml` is the source of the chart version. Keep `version` increasing from the published versions; `appVersion` describes the default Nightingale image version in `values.yaml`.
 
-After updating and validating the chart, merge the changes and push a tag matching `version` (for example, `v9.1.1`). The release workflow packages the root chart, creates a GitHub Release, updates the existing `gh-pages/index.yaml`, requests a GitHub Pages rebuild, and publishes the chart to `oci://ghcr.io/flashcatcloud/charts/nightingale`.
+After updating and validating the chart, merge the changes and push a tag matching `version` (for example, `v9.4.0`). The release workflow packages the root chart, creates a GitHub Release, updates the existing `gh-pages/index.yaml`, requests a GitHub Pages rebuild, and publishes the chart to `oci://ghcr.io/flashcatcloud/charts/nightingale`.
 
 Verify the published chart with:
 
 ```bash
 helm repo update
 helm search repo flashcatcloud/nightingale --versions
-helm pull flashcatcloud/nightingale --version 9.1.1
+helm pull flashcatcloud/nightingale --version 9.4.0
 ```
 
 ## Uninstallation
